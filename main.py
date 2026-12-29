@@ -142,6 +142,22 @@ def validate_umbrella_excuse(excuse: str) -> str:
     assert excuse.find("standing in the rain") < excuse.find(
         "reconsider"
     ), "the abandonment must land before the verdict"
+    # Gate-0 revision, after running the entry and re-reading
+    # the check: the wording stays untouched, because every
+    # beat earns its place, but the validator now also guards
+    # the quotation marks as a pair. The insult must open and
+    # close with single quotes exactly once each, so a future
+    # edit cannot turn the overheard remark into narration
+    # and lose the witness who makes the excuse shameless.
+    assert excuse.count("'basically") == 1, (
+        "the quoted insult must open exactly once"
+    )
+    assert excuse.count("issues,'") == 1, (
+        "the quoted insult must close exactly once"
+    )
+    assert excuse.find("'basically") < excuse.find("issues,'"), (
+        "the insult quotation must open before it closes"
+    )
     return excuse
 
 
